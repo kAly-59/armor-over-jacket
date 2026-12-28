@@ -7,6 +7,8 @@
 
 A small quality-of-life mod for GTA VI that keeps your jacket equipped when you put on body armor, allowing both pieces to remain visible together. Works for both Jason and Lucia, including your companion when you are together.
 
+Prefer to restore your jacket only after removing body armor? Check out [Auto Jacket Restore (AJR)](https://github.com/kAly-59/auto-jacket-restore).
+
 > [!IMPORTANT]
 > **JOA and [Auto Jacket Restore (AJR)](https://github.com/kAly-59/auto-jacket-restore) are not compatible with each other.** Choose one mod only. Remove the other mod's DLL from your `mods` folder before starting the game.
 
