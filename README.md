@@ -34,9 +34,10 @@ Prefer to restore your jacket only after removing body armor? Check out [Auto Ja
 
 | Target | Status |
 | --- | --- |
-| VODKA Continued 1.1.3 | Tested in-game |
-| Tequila 0.8.1 | Tested in-game |
-| LARP More Better (LMB) 0.9.1 | Tested in-game |
+| VODKA Continued v1.1.3 | Tested in-game |
+| Tequila v0.8.1 | Tested in-game |
+| LARP More Better v0.9.1 | Tested in-game |
+| Darner v2026.12.27.1 | Tested in-game |
 | Other game builds or loaders | Not yet verified |
 
 ### Tested hardware
