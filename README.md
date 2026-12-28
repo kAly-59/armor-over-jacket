@@ -1,5 +1,7 @@
 # Armor Over Jacket (AOJ)
 
+![Armor Over Jacket — Jason wearing body armor over the same jacket, closed and open](media/aoj-banner.webp)
+
 ![Version](https://img.shields.io/badge/version-1.1.1-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-555)
 ![Dependencies](https://img.shields.io/badge/VISE-not%20required-success)
