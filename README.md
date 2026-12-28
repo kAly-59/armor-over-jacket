@@ -36,9 +36,7 @@ A small quality-of-life mod for GTA VI that keeps your jacket equipped when you 
 
 | Target | Status |
 | --- | --- |
-| VODKA Continued | Exact tested version not recorded |
-| Darner v2026.12.25.01 | Not yet separately verified |
-| LARP More Better (LMB) v0.9.0 | Not yet separately verified |
+| VODKA Continued 1.1.3 | Exact tested version |
 | Other game builds or loaders | Not yet verified |
 
 The beta.1 implementation was tested in-game by the author. Using a different loader or game build? If JOA works for you or you would like support for a specific version, please let me know by [opening an issue](https://github.com/kAly-59/jacket-armor-layer/issues).
