@@ -10,7 +10,7 @@
 
 **Installation** — Place ArmorOverJacket.dll in the loader's mods folder after removing previous AOJ DLLs (including JacketOverArmor.dll and JacketArmorLayer.dll) and Auto Jacket Restore. Restart the game. AOJ and AJR are alternatives, not compatible together.
 
-**Compatibility** — Tested in-game with VODKA Continued 1.1.3 and Tequila 0.8.1.
+**Compatibility** — Tested in-game with VODKA Continued 1.1.3, Tequila 0.8.1 and LARP More Better (LMB) 0.9.1.
 
 **Repository / download** — https://github.com/kAly-59/armor-over-jacket/releases/tag/v1.1.1
 
