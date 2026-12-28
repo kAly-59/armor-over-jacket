@@ -33,6 +33,7 @@ Prefer to restore your jacket only after removing body armor? Check out [Auto Ja
 | Target | Status |
 | --- | --- |
 | VODKA Continued 1.1.3 | Tested in-game |
+| Tequila 0.8.1 | Tested in-game |
 | Other game builds or loaders | Not yet verified |
 
 ### Tested hardware
