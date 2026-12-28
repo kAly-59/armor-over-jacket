@@ -1,3 +1,9 @@
+# 1.1.0
+
+- Remember the selected jacket style separately for Jason and Lucia.
+- Preserve the original armor variant while applying the saved jacket variant.
+- Remove alpha clothing dumps and continuous style diagnostics. Keep compact equipment status logs.
+
 # 1.0.1
 
 - Renamed the standalone DLL to `JacketOverArmor.dll` and the log to `JacketOverArmor.log` to match the project name.

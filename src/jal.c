@@ -1,4 +1,4 @@
-/* JacketOverArmor 1.0.1 stable; based on AJR 1.1.2 (MIT, kAly-59). */
+/* JacketOverArmor 1.1.0 stable; based on AJR 1.1.2 (MIT, kAly-59). */
 /* Full instrumentation is restricted to the regression build. */
 #ifndef JAL_TRACE
 #define JAL_TRACE 0
@@ -589,7 +589,27 @@ static int dedup_read(U64 p,struct DedupState *s){
 }
 /* Existing single-argument void native call, forwarded exactly once. No game
    data mutation, no new game calls. No logging or blocking on game thread. */
-struct Wardrobe {struct Snapshot base; U32 j,shirt,hits; U64 key;};
+/* Only forward a variant observed on this jacket. Check both record
+   fields, definition and item identity across two reads. */
+static U32 solo_pack;
+static U32 jacket_pack(const struct Snapshot*t,U32 j){
+ if(!j||kind_count(&t->main,1))return 0;
+ for(U32 i=0;i<t->main.n;i++){
+  const struct Piece*x=t->main.part+i;
+  if(x->item!=j||x->cat!=0xB82D0DBAu)continue;
+  U64 links[2],again[2];U32 def[22],check[22],rec[4],r[4];
+  if(!readmem(x->entry,links,16)||links[0]!=x->definition||
+     !readmem(links[0],def,88)||!readmem(links[1],rec,16)||
+     !readmem(links[1],r,16)||!readmem(links[0],check,88)||!readmem(x->entry,again,16)||
+     !same((U8*)links,(U8*)again,16)||!same((U8*)rec,(U8*)r,16)||
+     def[1]!=check[1]||def[15]!=check[15]||def[20]!=check[20]||def[21]!=check[21]||
+     def[20]!=j||def[21]!=x->cat||rec[0]!=j||rec[3]!=x->cat||
+     rec[1]!=rec[2]||rec[1]!=def[15])return 0;
+  if(rec[1]&&rec[1]!=0xffffffffu)return rec[1];
+ }
+ return 0;
+}
+struct Wardrobe {struct Snapshot base; U32 j,shirt,hits,pack; U64 key;};
 static struct Wardrobe wardrobe[2];
 static U32 paired;
 static U32 model_role(U64 model);
@@ -855,7 +875,9 @@ static U8 MS source_hook(U64 p,U32 gender,U32 item,U32 pack,U32 parent,U8 flags,
     before armor, retaining native armor's later priority. Caller accumulates
     AL as a child count (add sil,al), so return both successful additions. */
  SetLastError(err);
- U8 j=source_original(p,gender,coat,pack,parent,flags,extra);
+ U32 saved=w?w->pack:__atomic_load_n(&solo_pack,__ATOMIC_ACQUIRE);
+ U32 selected=saved?saved:pack;
+ U8 j=source_original(p,gender,coat,selected,parent,flags,extra);
  SetLastError(err);U8 a=source_original(p,gender,item,pack,parent,flags,extra);
  __atomic_store_n(&source_added,j!=0,__ATOMIC_RELEASE);__atomic_store_n(&source_original_ok,a!=0,__ATOMIC_RELEASE);
  if(j&&a&&ri<0){if(w)__atomic_add_fetch(&w->hits,1,__ATOMIC_RELAXED);__atomic_store_n(w?&w->key:&dynamic_key[item==0xAA9DECEFu],recipe_key(parent,u32(h+0x30)),__ATOMIC_RELEASE);__atomic_add_fetch(&dynamic_hits,1,__ATOMIC_RELAXED);}
@@ -911,6 +933,7 @@ static void source_arm(H f,const struct Snapshot*t){
  if(__atomic_exchange_n(&source_busy,1,__ATOMIC_ACQUIRE))return;
  if(__atomic_exchange_n(&dedup_lock,1,__ATOMIC_ACQUIRE)){__atomic_store_n(&source_busy,0,__ATOMIC_RELEASE);return;}
  source_owner=t->ped;source_model=t->model;source_ecs=t->ecs;source_body=t->body;active_jacket=snapshot_jacket(t);active_shirt=0;
+ __atomic_store_n(&solo_pack,jacket_pack(t,active_jacket),__ATOMIC_RELEASE);
  for(U32 i=0;i<t->main.n;i++)if(t->main.part[i].cat==0xB7174333u)active_shirt=t->main.part[i].item;
  for(int k=0;k<2;k++)__atomic_store_n(&dynamic_key[k],0,__ATOMIC_RELEASE);
  copy(&owner,t,sizeof owner);__atomic_store_n(&source_recipe_mask,0,__ATOMIC_RELEASE);
@@ -1348,10 +1371,12 @@ static U32 dual_state;
 static void remember(struct Wardrobe*w,const struct Snapshot*t,U32 pb){
  U32 j=snapshot_jacket(t),n=kind_count(&t->main,1);
  if(!identity_eq(&w->base,t)||!n||n>1||(j&&w->j!=j)){
-  if(w->j&&identity_eq(&w->base,t)&&!n&&list_eq(&w->base.main,&t->main,0))return;
+  if(w->j&&identity_eq(&w->base,t)&&!n&&list_eq(&w->base.main,&t->main,0)){
+   U32 pack=jacket_pack(t,j);w->pack=pack;return;
+  }
   w->j=w->shirt=0;w->key=0;copy(&w->base,t,sizeof *t);
   if(!source_known(t)||t->main.n<16)return;
-  w->j=j;
+  w->j=j;w->pack=jacket_pack(t,j);
   for(U32 i=0;i<t->main.n;i++)if(t->main.part[i].cat==0xB7174333u)w->shirt=t->main.part[i].item;
  }
  for(U32 i=0;i<t->main.n;i++)if(armor(t->main.part[i].cat)&&t->main.part[i].item!=pb)w->j=0;
@@ -1407,8 +1432,8 @@ static U32 MS worker(H self){
  if(start+sizeof(logname)/2>2048)return 0;
  for(U32 i=0;i<sizeof(logname)/2;i++)path[start+i]=logname[i];
  H f=CreateFileW(path,0x40000000,1,0,2,0x80,0);if(f==(H)-1)return 0;
- if(!JAL_TRACE)logtext(f,"JacketOverArmor 1.0.1 stable (x64)\r\nSolo + dual outfit matching. Wear jackets without armor for 5 seconds.\r\n");
- else logtext(f,"JacketOverArmor 1.0.1 stable (x64)\r\nOffline-verified outfit descriptor tracing. Experimental source insertion plus exact jacket duplicate-disable bypass.\r\nVODKA 0.9.2 / VODKA Continued / Darner / LMB: inherited image profile.\r\n");
+ if(!JAL_TRACE)logtext(f,"JacketOverArmor 1.1.0 stable (x64)\r\nSolo + dual outfit matching. Wear jackets without armor for 5 seconds.\r\n");
+ else logtext(f,"JacketOverArmor 1.1.0 stable (x64)\r\nOffline-verified outfit descriptor tracing. Experimental source insertion plus exact jacket duplicate-disable bypass.\r\nVODKA 0.9.2 / VODKA Continued / Darner / LMB: inherited image profile.\r\n");
  U64 game=0;for(U32 i=0;i<30;i++){if(GetModuleHandleW(conflict_name)){logtext(f,"CONFLICT: AJR loaded, disabled\r\n");goto end;}game=find_image();if(game)break;Sleep(2000);}
  if(!game){logtext(f,"Game image not found.\r\n");goto end;}
  if(!check(f,game,0x05172940,player_sig,sizeof player_sig,"Player worker")||!check(f,game,0x00FE83B0,meta,sizeof meta,"MetaPed resolver"))goto end;
@@ -1421,6 +1446,10 @@ static U32 MS worker(H self){
   if(GetModuleHandleW(conflict_name)){logtext(f,"CONFLICT: AJR loaded, disabled\r\n");goto end;}
   if(snapshot(game,slot,&a)&&snapshot(game,slot,&b)&&identity_eq(&a,&b)&&list_eq(&a.main,&b.main,1)){
    invalid=0;dual_probe(f,game,slot,&b);
+   if(__atomic_load_n(&source_armed,__ATOMIC_ACQUIRE)&&identity_eq(&owner,&b)&&snapshot_jacket(&b)==active_jacket){
+    U32 pack=jacket_pack(&b,active_jacket);
+    if(!kind_count(&b.main,1))__atomic_store_n(&solo_pack,pack,__ATOMIC_RELEASE);
+   }
    if((fast_on||source_installed)&&!identity_eq(&owner,&b)){
     if(source_installed)source_disarm(f,"IDENTITY_CHANGED");
     fast_finish(f,"IDENTITY_CHANGED");

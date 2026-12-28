@@ -379,7 +379,8 @@ int main(int argc,char **argv){
 
  if(argc==4){
   if(!strcmp(argv[3],"release")){
-   assert(strstr(logbuf,"JacketOverArmor 1.0.1 stable (x64)"));
+   assert(strstr(logbuf,"JacketOverArmor 1.1.0 stable (x64)"));
+   assert(!strstr(logbuf,"STYLE_REQUEST")&&!strstr(logbuf,"def_record_state=")&&!strstr(logbuf,"STYLE pack="));
    assert(!marker_calls&&!fast_calls&&!strstr(logbuf,"SNAPSHOT seq=")&&!strstr(logbuf,"DEDUP_EVENT"));
    if(mode==5)assert(strstr(logbuf,"MISMATCH"));
    if(mode==6)assert(strstr(logbuf,"CONFLICT"));
@@ -392,7 +393,7 @@ int main(int argc,char **argv){
   printf("%d %u %u %u %u %u %u %u %u\n",mode,native_j,native_a,source_ret,native_disable,original_calls,reads,(unsigned)used,marker_calls);
   return 0;
  }
- assert(strstr(logbuf,"JacketOverArmor 1.0.1 stable (x64)"));assert(strstr(logbuf,"Experimental source insertion plus exact jacket duplicate-disable bypass."));
+ assert(strstr(logbuf,"JacketOverArmor 1.1.0 stable (x64)"));assert(strstr(logbuf,"Experimental source insertion plus exact jacket duplicate-disable bypass."));
  if(mode==5){assert(!strstr(logbuf,"SNAPSHOT seq="));assert(strstr(logbuf,"MISMATCH"));}
  else if(mode==6){assert(strstr(logbuf,"CONFLICT"));assert(!strstr(logbuf,"ROUTINE_EVIDENCE"));}
  else if(mode==7){assert(strstr(logbuf,"Game image not found"));}

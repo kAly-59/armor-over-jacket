@@ -1,6 +1,6 @@
 # Jacket Over Armor (JOA)
 
-![Version](https://img.shields.io/badge/version-1.0.1-blue)
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-555)
 ![Dependencies](https://img.shields.io/badge/VISE-not%20required-success)
 ![Tests](https://img.shields.io/badge/mock%20tests-87%2F87-success)
@@ -20,6 +20,7 @@ Prefer to restore your jacket only after removing body armor? Check out [Auto Ja
 
 ## Features
 
+- Preserves the open or closed style of supported jackets when equipping and removing body armor.
 - Keeps eligible jackets equipped alongside body armor.
 - Independent jacket tracking for Jason and Lucia, including your companion when both protagonists are together.
 - Supports character switching and repeated armor equip and remove cycles.
