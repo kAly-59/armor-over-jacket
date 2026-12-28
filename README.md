@@ -36,7 +36,7 @@ A small quality-of-life mod for GTA VI that keeps your jacket equipped when you 
 
 | Target | Status |
 | --- | --- |
-| VODKA Continued 1.1.3 | Exact tested version |
+| VODKA Continued 1.1.3 | Tested in-game |
 | Other game builds or loaders | Not yet verified |
 
 ### Tested hardware
