@@ -1,6 +1,6 @@
 # Jacket Over Armor (JOA)
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-555)
 ![Dependencies](https://img.shields.io/badge/VISE-not%20required-success)
 ![Tests](https://img.shields.io/badge/mock%20tests-87%2F87-success)
@@ -45,8 +45,8 @@ This is my test setup, not a minimum requirement. Compatibility reports for othe
 ## Installation
 
 1. Close the game and its loader.
-2. Download [`JacketArmorLayer.dll`](https://github.com/kAly-59/jacket-over-armor/releases/latest/download/JacketArmorLayer.dll) from the [latest release](https://github.com/kAly-59/jacket-over-armor/releases/latest).
-3. Remove any older JOA DLL and Auto Jacket Restore (AJR) from the loader's `mods` directory and place the new DLL there.
+2. Download [`JacketOverArmor.dll`](https://github.com/kAly-59/jacket-over-armor/releases/latest/download/JacketOverArmor.dll) from the [latest release](https://github.com/kAly-59/jacket-over-armor/releases/latest).
+3. Remove any older JOA DLL (including `JacketArmorLayer.dll`) and Auto Jacket Restore (AJR) from the loader's `mods` directory and place the new DLL there.
 4. Start the game normally.
 
 Begin with your jacket on and armor off. For dual-character play, bring both protagonists together and wait five seconds before equipping armor. JOA will attempt to keep the recognized jacket equipped when the armor is worn.
@@ -57,7 +57,7 @@ To uninstall, close the game and delete the DLL from `mods`. A full restart is r
 
 JOA tracks an eligible jacket separately for each protagonist. A jacket already missing at startup cannot be inferred. Unsupported or ambiguous outfits may remain unchanged; clipping or unexpected visual behavior is possible. The log describes equipment state rather than rendered geometry.
 
-A log named `JacketArmorLayer.log` is written by the mod. If reporting an issue, include the loader version, affected character, steps to reproduce, and the relevant log. Review the log before sharing it.
+A log named `JacketOverArmor.log` is written by the mod. If reporting an issue, include the loader version, affected character, steps to reproduce, and the relevant log. Review the log before sharing it.
 
 ## Development
 

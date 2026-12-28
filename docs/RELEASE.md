@@ -1,13 +1,10 @@
-# Jacket Armor Layer v1.0.0
+# Jacket Over Armor v1.0.1
 
-First stable release, promoting the tested beta.1 implementation without changing its behavior.
+Naming and packaging update. Gameplay behavior is unchanged from v1.0.0.
 
-- Retains eligible jackets with body armor.
-- Independent jacket tracking for Jason and Lucia, including when both are together.
-- Supports character switching and supported accessory changes.
-- Compact logs and one standalone Windows x64 DLL.
-- 87 simulated scenarios and 21 accessory checks reported passing during development.
+- Renamed the standalone DLL to `JacketOverArmor.dll`.
+- Renamed the log to `JacketOverArmor.log`.
 
-**Installation:** Close the game, remove any previous JOA DLL and Auto Jacket Restore, then place `JacketArmorLayer.dll` in the loader's `mods` directory and restart. Choose JOA or AJR, never both.
+**Installation:** Close the game and loader, remove `JacketArmorLayer.dll` and any other previous JOA DLL, as well as AJR if installed. Place `JacketOverArmor.dll` in the loader's `mods` directory and restart. Choose JOA or AJR, never both.
 
 **License:** MIT.

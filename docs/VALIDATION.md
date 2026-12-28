@@ -8,6 +8,8 @@ Alpha.30 and beta.1 were tested in-game by the author. The beta.1 session confir
 
 The v1.0.0 development report recorded 87 passing simulated scenarios and 21 accessory checks. These tests use simulated game memory rather than launching GTA VI. The original shipped x64 DLL was independently checked against the recorded SHA-256 and its PE-format properties.
 
+v1.0.1 changes naming and version reporting only. A fresh `make test` passed all 87 simulated scenarios and the PE checks; this particular build has not yet been re-tested in-game.
+
 ## Limitations
 
 - JOA and AJR are mutually exclusive. Install only one.

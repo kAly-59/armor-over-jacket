@@ -1,3 +1,9 @@
+# 1.0.1
+
+- Renamed the standalone DLL to `JacketOverArmor.dll` and the log to `JacketOverArmor.log` to match the project name.
+- Updated version reporting, build and installation instructions. No gameplay changes from v1.0.0.
+- Remove the old `JacketArmorLayer.dll` before updating.
+
 # 1.0.0
 
 First stable release. Promotes the tested beta.1 implementation unchanged. Includes independent jacket tracking for Jason and Lucia, accessory matching, and compact logs. Requires initial jacket observation before armor is equipped.

@@ -1,4 +1,4 @@
-/* JacketArmorLayer 1.0.0 stable; based on AJR 1.1.2 (MIT, kAly-59). */
+/* JacketOverArmor 1.0.1 stable; based on AJR 1.1.2 (MIT, kAly-59). */
 /* Full instrumentation is restricted to the regression build. */
 #ifndef JAL_TRACE
 #define JAL_TRACE 0
@@ -23,7 +23,7 @@ extern BOOL MS FlushInstructionCache(H,const void*,SIZE);
 extern U32 MS GetLastError(void);
 extern void MS SetLastError(U32);
 extern U32 MS GetCurrentThreadId(void);
-static const U16 logname[]={'J','a','c','k','e','t','A','r','m','o','r','L','a','y','e','r','.','l','o','g',0};
+static const U16 logname[]={'J','a','c','k','e','t','O','v','e','r','A','r','m','o','r','.','l','o','g',0};
 static const U16 conflict_name[]={'A','u','t','o','J','a','c','k','e','t','R','e','s','t','o','r','e','.','d','l','l',0};
 static const U16 gameName[]={'g','a','m','e','_','s','c','a','r','l','e','t','t','_','m','a','s','t','e','r','.','e','x','e',0};
 static U16 path[2048];
@@ -1407,8 +1407,8 @@ static U32 MS worker(H self){
  if(start+sizeof(logname)/2>2048)return 0;
  for(U32 i=0;i<sizeof(logname)/2;i++)path[start+i]=logname[i];
  H f=CreateFileW(path,0x40000000,1,0,2,0x80,0);if(f==(H)-1)return 0;
- if(!JAL_TRACE)logtext(f,"JacketArmorLayer 1.0.0 stable (x64)\r\nSolo + dual outfit matching. Wear jackets without armor for 5 seconds.\r\n");
- else logtext(f,"JacketArmorLayer 1.0.0 stable (x64)\r\nOffline-verified outfit descriptor tracing. Experimental source insertion plus exact jacket duplicate-disable bypass.\r\nVODKA 0.9.2 / VODKA Continued / Darner / LMB: inherited image profile.\r\n");
+ if(!JAL_TRACE)logtext(f,"JacketOverArmor 1.0.1 stable (x64)\r\nSolo + dual outfit matching. Wear jackets without armor for 5 seconds.\r\n");
+ else logtext(f,"JacketOverArmor 1.0.1 stable (x64)\r\nOffline-verified outfit descriptor tracing. Experimental source insertion plus exact jacket duplicate-disable bypass.\r\nVODKA 0.9.2 / VODKA Continued / Darner / LMB: inherited image profile.\r\n");
  U64 game=0;for(U32 i=0;i<30;i++){if(GetModuleHandleW(conflict_name)){logtext(f,"CONFLICT: AJR loaded, disabled\r\n");goto end;}game=find_image();if(game)break;Sleep(2000);}
  if(!game){logtext(f,"Game image not found.\r\n");goto end;}
  if(!check(f,game,0x05172940,player_sig,sizeof player_sig,"Player worker")||!check(f,game,0x00FE83B0,meta,sizeof meta,"MetaPed resolver"))goto end;
