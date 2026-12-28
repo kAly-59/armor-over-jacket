@@ -16,13 +16,6 @@ A small quality-of-life mod for GTA VI that keeps your jacket equipped when you 
 
 *Gameplay screenshot I captured with Jason: jacket and body armor visible together (alpha.21).*
 
-<details>
-<summary>View the full-size gameplay screenshot</summary>
-
-![Full-size JOA gameplay screenshot](screenshots/jason-jacket-and-armor.webp)
-
-</details>
-
 ## Features
 
 - Keeps eligible jackets equipped alongside body armor.
