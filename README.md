@@ -12,9 +12,9 @@ A small quality-of-life mod for GTA VI that keeps your jacket equipped when you 
 
 ## See it in action
 
-<img src="screenshots/jason-jacket-and-armor.webp" alt="Jason wearing a jacket and body armor at the same time" width="397" height="359" />
+![Jason and Lucia wearing jackets with body armor](media/joa-demo.gif)
 
-*Gameplay screenshot I captured with Jason: jacket and body armor visible together (alpha.21).*
+*Gameplay demonstration I recorded with Jason and Lucia: their jackets remain equipped when body armor is worn.*
 
 ## Features
 
@@ -43,7 +43,7 @@ This is my test setup, not a minimum requirement. Compatibility reports for othe
 ## Installation
 
 1. Close the game and its loader.
-2. Download [`JacketArmorLayer.dll`](https://github.com/kAly-59/jacket-armor-layer/releases/latest/download/JacketArmorLayer.dll) from the [latest release](https://github.com/kAly-59/jacket-armor-layer/releases/latest).
+2. Download [`JacketArmorLayer.dll`](https://github.com/kAly-59/jacket-over-armor/releases/latest/download/JacketArmorLayer.dll) from the [latest release](https://github.com/kAly-59/jacket-over-armor/releases/latest).
 3. Remove any older JOA DLL and Auto Jacket Restore (AJR) from the loader's `mods` directory and place the new DLL there.
 4. Start the game normally.
 
