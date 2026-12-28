@@ -1,6 +1,6 @@
 # PortWatch VI submission
 
-**Name** — Jacket Armor Layer (JOA)
+**Name** — Jacket Over Armor (JOA)
 
 **Version** — 1.0.0
 
@@ -12,6 +12,6 @@
 
 **Compatibility** — The author tested the beta.1 implementation in-game; support for other game builds and loaders is not yet verified.
 
-**Repository / download** — https://github.com/kAly-59/jacket-armor-layer/releases/tag/v1.0.0
+**Repository / download** — https://github.com/kAly-59/jacket-over-armor/releases/tag/v1.0.0
 
 This is a submission draft, not a confirmation of PortWatch registration. Repository verification requires a JOA-specific token; do not reuse the AJR token.
