@@ -1,0 +1,18 @@
+# Validation
+
+## In-game testing
+
+Alpha.30 and beta.1 were tested in-game by the author. The beta.1 session confirmed the reported jacket retention when wearing armor, separate tracking for Jason and Lucia, and no observed regression during that session. Stable v1.0.0 promotes the beta.1 behavior unchanged. Broader compatibility with other loaders, game versions and outfits is not yet verified.
+
+## Automated tests
+
+The v1.0.0 development report recorded 87 passing simulated scenarios and 21 accessory checks. These tests use simulated game memory rather than launching GTA VI. The original shipped x64 DLL was independently checked against the recorded SHA-256 and its PE-format properties.
+
+## Limitations
+
+- JOA and AJR are mutually exclusive. Install only one.
+- Begin with the jacket equipped and armor removed; JOA cannot infer a jacket that was already absent at startup.
+- Unsupported or ambiguous outfits may remain unchanged.
+- Logs describe equipment state, not the rendered geometry or absence of clipping.
+- Close and restart the game before replacing or removing the DLL.
+- No measured performance or compatibility guarantee across all hardware, loaders or game builds.

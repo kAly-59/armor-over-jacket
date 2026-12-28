@@ -7,6 +7,9 @@
 
 A small quality-of-life mod for GTA VI that keeps your jacket visible when wearing body armor. It tracks Jason and Lucia independently, including when both protagonists are together.
 
+> [!IMPORTANT]
+> **JOA and [Auto Jacket Restore (AJR)](https://github.com/kAly-59/auto-jacket-restore) are not compatible with each other.** Choose one mod only. Remove the other mod's DLL from your `mods` folder before starting the game.
+
 ## Features
 
 - Keeps eligible jackets equipped alongside body armor.
@@ -33,6 +36,11 @@ Start with jackets on and body armor off so the mod can learn the current outfit
 If you encounter an issue, please [open an issue](https://github.com/kAly-59/jacket-armor-layer/issues) with your loader/version, character, outfit, reproduction steps and relevant `JacketArmorLayer.log` entries. Review your log before sharing it.
 
 ## Development
+
+- [Build instructions](docs/BUILD.md)
+- [Validation and known limits](docs/VALIDATION.md)
+- [Release notes](docs/RELEASE.md)
+- [Changelog](CHANGELOG.md)
 
 - Build with GNU make, GCC, GNU binutils with i386pep support and Python 3 on Linux x86-64.
 - Run `make test` and `sha256sum -c SHA256SUMS`.
