@@ -21,7 +21,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: verified-joa-1.1.0
-          path: dist/JacketOverArmor.dll
+          path: |
+            dist/JacketOverArmor.dll
+            SHA256SUMS
+            docs/RELEASE.md
           if-no-files-found: error
   publish:
     needs: verify
@@ -29,15 +32,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: verified-joa-1.1.0
-          path: dist
       - name: Create stable release without replacing previous releases
         env:
+          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS
