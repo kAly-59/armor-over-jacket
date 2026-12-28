@@ -5,37 +5,43 @@
 ![Dependencies](https://img.shields.io/badge/VISE-not%20required-success)
 ![Tests](https://img.shields.io/badge/mock%20tests-87%2F87-success)
 
-A small quality-of-life mod for GTA VI that lets your character keep their jacket when equipping body armor. Supports both Jason and Lucia, including when both protagonists are together.
+A small quality-of-life mod for GTA VI that keeps your jacket equipped when you put on body armor, allowing both pieces to remain visible together. Works for both Jason and Lucia, including your companion when you are together.
 
 > [!IMPORTANT]
 > **JOA and [Auto Jacket Restore (AJR)](https://github.com/kAly-59/auto-jacket-restore) are not compatible with each other.** Choose one mod only. Remove the other mod's DLL from your `mods` folder before starting the game.
 
 ## See it in action
 
-![Jason wearing a jacket and body armor at the same time](screenshots/jason-jacket-and-armor.webp)
+<img src="screenshots/jason-jacket-and-armor.webp" alt="Jason wearing a jacket and body armor at the same time" width="397" height="359" />
 
-*Gameplay screenshot I captured during JOA alpha.21 development, showing the jacket and armor together. The final implementation was validated in later alpha and beta sessions.*
+*Gameplay demonstration I captured with Jason during alpha.21 development: the jacket remains visible with body armor.*
+
+<details>
+<summary>View the full-size gameplay screenshot</summary>
+
+![Full-size JOA gameplay screenshot](screenshots/jason-jacket-and-armor.webp)
+
+</details>
 
 ## Features
 
 - Keeps eligible jackets equipped alongside body armor.
-- Independent jacket tracking for Jason and Lucia.
-- Supports both protagonists when together and character switching.
-- Handles supported glasses and headwear changes.
-- Compact logs.
+- Independent jacket tracking for Jason and Lucia, including your companion when both protagonists are together.
+- Supports character switching and repeated armor equip and remove cycles.
+- Handles supported glasses and headwear changes without deliberately replacing those accessories.
+- Compact logs that report equipment changes.
 - Single DLL installation.
 
 ## Compatibility
 
 | Target | Status |
 | --- | --- |
-| Author's beta.1 test setup | Tested in-game |
 | VODKA Continued | Exact tested version not recorded |
-| Darner | Not yet separately verified |
-| LARP More Better (LMB) | Not yet separately verified |
+| Darner v2026.12.25.01 | Not yet separately verified |
+| LARP More Better (LMB) v0.9.0 | Not yet separately verified |
 | Other game builds or loaders | Not yet verified |
 
-Using a different loader or game build? If JOA works for you or you would like support for a specific version, please let me know by [opening an issue](https://github.com/kAly-59/jacket-armor-layer/issues).
+The beta.1 implementation was tested in-game by the author. Using a different loader or game build? If JOA works for you or you would like support for a specific version, please let me know by [opening an issue](https://github.com/kAly-59/jacket-armor-layer/issues).
 
 ### Tested hardware
 
