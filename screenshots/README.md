@@ -1,3 +1,3 @@
-# JOA screenshots
+# JOA gameplay screenshots
 
-Reserved for verified gameplay screenshots of Jacket Armor Layer.
+- [Jason with jacket and body armor](jason-jacket-and-armor.webp): actual alpha.21 gameplay capture.

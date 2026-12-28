@@ -1,51 +1,77 @@
-# Jacket Armor Layer (JOA)
+# Jacket Over Armor (JOA)
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-555)
-![Dependencies](https://img.shields.io/badge/dependencies-none-success)
-![License](https://img.shields.io/badge/license-MIT-green)
+![Dependencies](https://img.shields.io/badge/VISE-not%20required-success)
+![Tests](https://img.shields.io/badge/mock%20tests-87%2F87-success)
 
-A small quality-of-life mod for GTA VI that keeps your jacket visible when wearing body armor. It tracks Jason and Lucia independently, including when both protagonists are together.
+A small quality-of-life mod for GTA VI that lets your character keep their jacket when equipping body armor. Supports both Jason and Lucia, including when both protagonists are together.
 
 > [!IMPORTANT]
 > **JOA and [Auto Jacket Restore (AJR)](https://github.com/kAly-59/auto-jacket-restore) are not compatible with each other.** Choose one mod only. Remove the other mod's DLL from your `mods` folder before starting the game.
+
+## See it in action
+
+![Jason wearing a jacket and body armor at the same time](screenshots/jason-jacket-and-armor.webp)
+
+*Gameplay screenshot I captured during JOA alpha.21 development, showing the jacket and armor together. The final implementation was validated in later alpha and beta sessions.*
 
 ## Features
 
 - Keeps eligible jackets equipped alongside body armor.
 - Independent jacket tracking for Jason and Lucia.
-- Handles character switching and supported accessory changes.
-- Compact logs and a single, standalone DLL.
+- Supports both protagonists when together and character switching.
+- Handles supported glasses and headwear changes.
+- Compact logs.
+- Single DLL installation.
+
+## Compatibility
+
+| Target | Status |
+| --- | --- |
+| Author's beta.1 test setup | Tested in-game |
+| VODKA Continued | Exact tested version not recorded |
+| Darner | Not yet separately verified |
+| LARP More Better (LMB) | Not yet separately verified |
+| Other game builds or loaders | Not yet verified |
+
+Using a different loader or game build? If JOA works for you or you would like support for a specific version, please let me know by [opening an issue](https://github.com/kAly-59/jacket-armor-layer/issues).
+
+### Tested hardware
+
+- CPU: AMD Ryzen 5 5600
+- GPU: NVIDIA GeForce RTX 5070 (12 GB VRAM)
+- OS: Windows 11
+
+This is my test setup, not a minimum requirement. Compatibility reports for other hardware are welcome.
 
 ## Installation
 
 1. Close the game and its loader.
-2. Download `JacketArmorLayer.dll` from the [latest release](https://github.com/kAly-59/jacket-armor-layer/releases/latest).
-3. Remove any older JacketArmorLayer DLL and **Auto Jacket Restore (AJR)** from the loader's `mods` directory. The two mods are alternatives; do not install both.
-4. Place the new DLL in `mods` and launch the game normally.
+2. Download [`JacketArmorLayer.dll`](https://github.com/kAly-59/jacket-armor-layer/releases/latest/download/JacketArmorLayer.dll) from the [latest release](https://github.com/kAly-59/jacket-armor-layer/releases/latest).
+3. Remove any older JOA DLL and Auto Jacket Restore (AJR) from the loader's `mods` directory and place the new DLL there.
+4. Start the game normally.
 
-Start with jackets on and body armor off so the mod can learn the current outfits. For dual-character play, bring both protagonists together and wait five seconds before equipping armor. To uninstall, close the game and remove the DLL.
+Begin with your jacket on and armor off. For dual-character play, bring both protagonists together and wait five seconds before equipping armor. JOA will attempt to keep the recognized jacket equipped when the armor is worn.
 
-## Compatibility and limitations
+To uninstall, close the game and delete the DLL from `mods`. A full restart is required when replacing or removing the mod.
 
-- Windows x64; the game and a compatible loader are required.
-- The beta.1 implementation was tested in-game by the author and promoted to stable v1.0.0 without changing its behavior.
-- Other game builds, loaders and outfits are not guaranteed compatible. A jacket already missing at startup cannot be inferred. Unsupported outfits may remain unchanged.
-- JOA tracks equipment state; its log is not proof of rendered geometry or absence of clipping.
+## Behavior and limitations
 
-If you encounter an issue, please [open an issue](https://github.com/kAly-59/jacket-armor-layer/issues) with your loader/version, character, outfit, reproduction steps and relevant `JacketArmorLayer.log` entries. Review your log before sharing it.
+JOA tracks an eligible jacket separately for each protagonist. A jacket already missing at startup cannot be inferred. Unsupported or ambiguous outfits may remain unchanged; clipping or unexpected visual behavior is possible. The log describes equipment state rather than rendered geometry.
+
+A log named `JacketArmorLayer.log` is written by the mod. If reporting an issue, include the loader version, affected character, steps to reproduce, and the relevant log. Review the log before sharing it.
 
 ## Development
 
 - [Build instructions](docs/BUILD.md)
 - [Validation and known limits](docs/VALIDATION.md)
-- [Release notes](docs/RELEASE.md)
 - [Changelog](CHANGELOG.md)
 
-- Build with GNU make, GCC, GNU binutils with i386pep support and Python 3 on Linux x86-64.
-- Run `make test` and `sha256sum -c SHA256SUMS`.
-- The release DLL is generated in `dist/`. The instrumented `.build/trace.dll` is for simulation only.
-- Validation includes 87 simulated scenarios and accessory tests; these tests do not guarantee compatibility with every game build.
-- Optional replay scripts require original session logs, excluded for privacy.
+## License
 
-See [CHANGELOG.md](CHANGELOG.md) for version history and [LICENSE](LICENSE) for the MIT license.
+JOA source code is released under the [MIT License](LICENSE). Game imagery and third-party material remain the property of their respective rights holders.
+
+## Credits
+
+Built on the clothing research and testing experience gained from [Auto Jacket Restore (AJR)](https://github.com/kAly-59/auto-jacket-restore). Thanks to the community for testing and feedback.

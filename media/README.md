@@ -1,3 +1,3 @@
 # JOA gameplay media
 
-Reserved for demonstrations recorded specifically with JOA; AJR footage must not be used as evidence of JOA behavior.
+See the [JOA gameplay screenshot](../screenshots/jason-jacket-and-armor.webp), captured during alpha.21 development. A dedicated JOA gameplay video can be added here when available.
