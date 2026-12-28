@@ -1,5 +1,7 @@
 # Validation
 
+Version 1.1.1 changes the project, DLL and log names only. The gameplay logic is unchanged from v1.1.0.
+
 ## Jacket variants in 1.1.0
 
 Gameplay testing during development covered Jason and Lucia with saved jacket styles. Automated tests cover variants on the same jacket model, independent companion state, switching, rejection of mismatched records and the unchanged armor argument. The release build excludes the alpha style polling and raw outfit dumps.
@@ -16,8 +18,8 @@ v1.0.1 changes naming and version reporting only. A fresh `make test` passed all
 
 ## Limitations
 
-- JOA and AJR are mutually exclusive. Install only one.
-- Begin with the jacket equipped and armor removed; JOA cannot infer a jacket that was already absent at startup.
+- AOJ and AJR are mutually exclusive. Install only one.
+- Begin with the jacket equipped and armor removed; AOJ cannot infer a jacket that was already absent at startup.
 - Unsupported or ambiguous outfits may remain unchanged.
 - Logs describe equipment state, not the rendered geometry or absence of clipping.
 - Close and restart the game before replacing or removing the DLL.

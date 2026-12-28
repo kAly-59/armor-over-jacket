@@ -2,7 +2,7 @@ SHELL := /bin/bash
 CC := gcc
 LD := ld
 BUILD := .build
-DLL := dist/JacketOverArmor.dll
+DLL := dist/ArmorOverJacket.dll
 CFLAGS := -Os -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -ffreestanding -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -mno-red-zone -fPIC -fno-ident
 PEFLAGS := -mi386pep --dll --entry DllMain --image-base 0x180000000 --no-insert-timestamp --dynamicbase --nxcompat --high-entropy-va --enable-reloc-section -s
 

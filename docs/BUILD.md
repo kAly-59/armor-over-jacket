@@ -1,4 +1,4 @@
-# Building Jacket Over Armor (JOA)
+# Building Armor Over Jacket (AOJ)
 
 ## Requirements
 
@@ -16,7 +16,7 @@ sudo apt-get install gcc libc6-dev binutils make python3
 make test
 ```
 
-The Windows x64 DLL is generated at `dist/JacketOverArmor.dll`. The instrumented `.build/trace.dll` is for testing only.
+The Windows x64 DLL is generated at `dist/ArmorOverJacket.dll`. The instrumented `.build/trace.dll` is for testing only.
 
 Verify the published build against the recorded checksum:
 

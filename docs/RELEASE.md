@@ -1,11 +1,11 @@
-# Jacket Over Armor v1.1.0
+# Armor Over Jacket v1.1.1
 
-Keep your jacket open or closed when equipping and removing body armor. JOA now remembers the jacket style separately for Jason and Lucia, including when both characters are together.
+Jacket Over Armor is now **Armor Over Jacket (AOJ)**. The DLL and log have been renamed. Gameplay is unchanged from v1.1.0.
 
-- Preserves the selected style on supported jackets, even when two outfits use the same jacket model.
-- Removes the detailed clothing diagnostics from the alpha builds and keeps the compact equipment log.
+## Installation
 
-**Installation**  
-Close the game and loader. Replace the previous DLL with `JacketOverArmor.dll` in your loader's `mods` folder. Remove older copies of `JacketArmorLayer.dll` and Auto Jacket Restore. Start with your saved outfit equipped and armor off. Wait five seconds before equipping armor.
+1. Close the game and loader.
+2. Remove `JacketOverArmor.dll`, `JacketArmorLayer.dll` and any previous AOJ DLL from `mods`. Remove Auto Jacket Restore if installed.
+3. Download **ArmorOverJacket.dll** below and place it in `mods`. Restart the game.
 
-Some clothing combinations may clip. If you encounter a problem, include your outfit, loader version and reviewed `JacketOverArmor.log` in a bug report.
+The new log is `ArmorOverJacket.log`. Use only one jacket mod at a time.

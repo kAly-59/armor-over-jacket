@@ -1,3 +1,8 @@
+# 1.1.1
+
+- Renamed the mod to Armor Over Jacket (AOJ). The new files are `ArmorOverJacket.dll` and `ArmorOverJacket.log`.
+- Remove `JacketOverArmor.dll` or `JacketArmorLayer.dll` before updating. Gameplay is unchanged from v1.1.0.
+
 # 1.1.0
 
 - Remember the selected jacket style separately for Jason and Lucia.

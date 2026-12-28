@@ -18,5 +18,5 @@ jobs:
       - name: Upload candidate DLL
         uses: actions/upload-artifact@v4
         with:
-          name: JacketOverArmor-x64
-          path: dist/JacketOverArmor.dll
+          name: ArmorOverJacket-x64
+          path: dist/ArmorOverJacket.dll

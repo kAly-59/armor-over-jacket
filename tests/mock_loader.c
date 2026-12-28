@@ -14,7 +14,7 @@ static void source_test_call(void);
 static unsigned dedup_pass,original_calls,error_value;
 static unsigned used,opened,closed,mode,slept,alt_reads,primary_reads,sub,fast_calls,marker_calls,ref_reads,header_flip;
 static unsigned (MS *pending)(void*);static void *pending_arg;
-static unsigned MS GetModuleFileNameW(void*h,W*b,unsigned cap){assert(h);const char*s="C:\\mods\\JacketOverArmor.dll";unsigned n=strlen(s);assert(n<cap);for(unsigned i=0;i<=n;i++)b[i]=(unsigned char)s[i];return n;}
+static unsigned MS GetModuleFileNameW(void*h,W*b,unsigned cap){assert(h);const char*s="C:\\mods\\ArmorOverJacket.dll";unsigned n=strlen(s);assert(n<cap);for(unsigned i=0;i<=n;i++)b[i]=(unsigned char)s[i];return n;}
 static void*MS CreateFileW(const W*s,unsigned a,unsigned share,void*sa,unsigned m,unsigned attr,void*t){(void)share;(void)sa;(void)attr;(void)t;unsigned i=0;for(;s[i];i++)logfile[i]=(char)s[i];logfile[i]=0;assert(a==0x40000000&&m==2);opened++;return(void*)0x1234;}
 static int MS WriteFile(void*f,const char*p,unsigned n,unsigned*written,void*o){(void)o;assert(f==(void*)0x1234&&used+n<sizeof logbuf);memcpy(logbuf+used,p,n);used+=n;logbuf[used]=0;*written=n;return 1;}
 static int MS CloseHandle(void*h){assert(h==(void*)0x1234||h==(void*)0x44);closed++;return 1;}
@@ -375,11 +375,11 @@ int main(int argc,char **argv){
  for(;u64(lookup);lookup+=8,iat+=8){void *fn=resolve((char *)m+u64(lookup)+2);memcpy(iat,&fn,8);}
  }
  int (MS *entry)(void *,unsigned,void *)=(void *)(m+u32(o+16));
- assert(entry(m,1,0)==1); assert(pending&&opened==0&&closed==1);if(!setjmp(session_exit))pending(pending_arg); assert(opened==1&&closed==(session_stopped?1:2));assert(strstr(logfile,"JacketOverArmor.log"));if(argc==3)assert(strstr(logbuf,"VODKA 0.9.2"));fprintf(stderr,"%s\n",logbuf);
+ assert(entry(m,1,0)==1); assert(pending&&opened==0&&closed==1);if(!setjmp(session_exit))pending(pending_arg); assert(opened==1&&closed==(session_stopped?1:2));assert(strstr(logfile,"ArmorOverJacket.log"));if(argc==3)assert(strstr(logbuf,"VODKA 0.9.2"));fprintf(stderr,"%s\n",logbuf);
 
  if(argc==4){
   if(!strcmp(argv[3],"release")){
-   assert(strstr(logbuf,"JacketOverArmor 1.1.0 stable (x64)"));
+   assert(strstr(logbuf,"ArmorOverJacket 1.1.1 stable (x64)"));
    assert(!strstr(logbuf,"STYLE_REQUEST")&&!strstr(logbuf,"def_record_state=")&&!strstr(logbuf,"STYLE pack="));
    assert(!marker_calls&&!fast_calls&&!strstr(logbuf,"SNAPSHOT seq=")&&!strstr(logbuf,"DEDUP_EVENT"));
    if(mode==5)assert(strstr(logbuf,"MISMATCH"));
@@ -393,7 +393,7 @@ int main(int argc,char **argv){
   printf("%d %u %u %u %u %u %u %u %u\n",mode,native_j,native_a,source_ret,native_disable,original_calls,reads,(unsigned)used,marker_calls);
   return 0;
  }
- assert(strstr(logbuf,"JacketOverArmor 1.1.0 stable (x64)"));assert(strstr(logbuf,"Experimental source insertion plus exact jacket duplicate-disable bypass."));
+ assert(strstr(logbuf,"ArmorOverJacket 1.1.1 stable (x64)"));assert(strstr(logbuf,"Experimental source insertion plus exact jacket duplicate-disable bypass."));
  if(mode==5){assert(!strstr(logbuf,"SNAPSHOT seq="));assert(strstr(logbuf,"MISMATCH"));}
  else if(mode==6){assert(strstr(logbuf,"CONFLICT"));assert(!strstr(logbuf,"ROUTINE_EVIDENCE"));}
  else if(mode==7){assert(strstr(logbuf,"Game image not found"));}
