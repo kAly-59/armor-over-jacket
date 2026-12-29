@@ -33,9 +33,8 @@ Supports all 12 standard Body Armor variants in VISE 1.2.0 (8 for Jason and 4 fo
 - Keeps eligible jackets equipped alongside body armor.
 - Independent jacket tracking for Jason and Lucia, including your companion when both protagonists are together.
 - Supports character switching and repeated armor equip and remove cycles.
-- Handles supported glasses and headwear changes without deliberately replacing those accessories.
-- Compact logs that report equipment changes.
 - Single DLL installation.
+- Vise compatibility
 
 ## Compatibility
 
