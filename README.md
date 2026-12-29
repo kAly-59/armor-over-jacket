@@ -82,7 +82,3 @@ A log named `ArmorOverJacket.log` is written by the mod. If reporting an issue, 
 ## License
 
 AOJ source code is released under the [MIT License](LICENSE). Game imagery and third-party material remain the property of their respective rights holders.
-
-## Credits
-
-Built on the clothing research and testing experience gained from [Auto Jacket Restore (AJR)](https://github.com/kAly-59/auto-jacket-restore). Thanks to the community for testing and feedback.
