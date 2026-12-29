@@ -43,8 +43,8 @@ Supports all 12 standard Body Armor variants in VISE 1.2.0 (8 for Jason and 4 fo
 
 | Loader | AOJ v1.2.0 status |
 | --- | --- |
-| VODKA Continued v1.1.3 | Expected to work based on earlier AOJ tests. Not retested with v1.2.0. |
 | Tequila v0.8.1 | Tested in-game with VISE v1.2.0 |
+| VODKA Continued v1.1.3 | Expected to work based on earlier AOJ tests. Not retested with v1.2.0. |
 | LARP More Better v0.9.1 | Expected to work based on earlier AOJ tests. Not retested with v1.2.0. |
 | Darner v2026.12.27.1 | Expected to work based on earlier AOJ tests. Not retested with v1.2.0. |
 | Other game builds or loaders | Not yet verified |
