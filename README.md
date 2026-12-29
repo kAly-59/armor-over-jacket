@@ -39,12 +39,14 @@ Supports all 12 standard Body Armor variants in VISE 1.2.0 (8 for Jason and 4 fo
 
 ## Compatibility
 
-| Target | Status |
+**AOJ v1.2.0 or later is required for VISE body armor support.** VISE is optional for standard gameplay. I tested VISE v1.2.0 with AOJ v1.2.0 on Tequila v0.8.1 only.
+
+| Loader | AOJ v1.2.0 status |
 | --- | --- |
-| VODKA Continued v1.1.3 | Tested in-game |
-| Tequila v0.8.1 | Tested in-game |
-| LARP More Better v0.9.1 | Tested in-game |
-| Darner v2026.12.27.1 | Tested in-game |
+| VODKA Continued v1.1.3 | Expected to work based on earlier AOJ tests. Not retested with v1.2.0. |
+| Tequila v0.8.1 | Tested in-game with VISE v1.2.0 |
+| LARP More Better v0.9.1 | Expected to work based on earlier AOJ tests. Not retested with v1.2.0. |
+| Darner v2026.12.27.1 | Expected to work based on earlier AOJ tests. Not retested with v1.2.0. |
 | Other game builds or loaders | Not yet verified |
 
 ### Tested hardware
