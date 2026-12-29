@@ -1,3 +1,16 @@
+# 1.2.0
+
+## What's new
+
+Supports all 12 standard Body Armor variants in VISE 1.2.0 (8 for Jason and 4 for Lucia). VISE is optional.
+
+> [!WARNING]
+> **Motocross Chest Guard** is unsupported. Equipping it through VISE may remove your jacket. Re-equip your saved outfit without armor and wait 5 seconds before equipping standard body armor again.
+
+## Installation
+
+Close the game and loader, then replace `ArmorOverJacket.dll` in your `mods` folder. Remove any older AOJ DLLs. Do not use AOJ and Auto Jacket Restore together.
+
 # 1.1.1
 
 - Renamed the mod to Armor Over Jacket (AOJ). The new files are `ArmorOverJacket.dll` and `ArmorOverJacket.log`.

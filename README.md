@@ -2,7 +2,7 @@
 
 ![Armor Over Jacket — Jason wearing body armor over the same jacket, closed and open](media/aoj-banner.webp)
 
-![Version](https://img.shields.io/badge/version-1.1.1-blue)
+![Version](https://img.shields.io/badge/version-1.2.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-555)
 ![Dependencies](https://img.shields.io/badge/VISE-not%20required-success)
 ![Tests](https://img.shields.io/badge/mock%20tests-87%2F87-success)
@@ -13,6 +13,13 @@ Prefer to restore your jacket only after removing body armor? Check out [Auto Ja
 
 > [!IMPORTANT]
 > **AOJ and [Auto Jacket Restore (AJR)](https://github.com/kAly-59/auto-jacket-restore) are not compatible with each other.** Choose one mod only. Remove the other mod's DLL from your `mods` folder before starting the game.
+
+## VISE compatibility
+
+Supports all 12 standard Body Armor variants in VISE 1.2.0 (8 for Jason and 4 for Lucia). VISE is optional.
+
+> [!WARNING]
+> **Motocross Chest Guard** is unsupported. Equipping it through VISE may remove your jacket. Re-equip your saved outfit without armor and wait 5 seconds before equipping standard body armor again.
 
 ## See it in action
 

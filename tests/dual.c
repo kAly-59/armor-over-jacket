@@ -62,6 +62,33 @@ int main(void){
  def[15]=rec[1]=rec[2]=OPEN_PACK;publish_pair(0,s+1,s,1);run(1,1,1);assert(packs[0]==OPEN_PACK);
  def[15]=rec[1]=rec[2]=0xEFE9E5E4u;publish_pair(0,s+1,s,1);run(1,1,1);assert(packs[0]==0xEFE9E5E4u&&packs[1]==OPEN_PACK);
  current=s[0].ped;publish_pair(0,s,s+1,2);run(1,1,1);assert(packs[0]==0xEFE9E5E4u);run(0,0,1);assert(packs[0]==OPEN_PACK);
+
+ {U32 items[]={0xCF6B169Fu,0x3CB0712Cu,0xEBE5BBEEu,0xE11D3A03u,0x63EEBFA8u,0x8B1E35E0u,0xAB4AAD24u,0x376EB31Cu,0x5599FB5Bu,0x22887958u,0xA49208A6u,0x95C86B13u,0x0A366B46u,0xB6190F0Cu,0xF15DF5EAu,0x20BD8EB6u,0x3754F40Bu,0xC361C738u,0x5EEAFD66u,0xE6DBB01Bu,0xE4E69D15u,0x49ABD2E8u,0x63E05668u}; int slot=0;
+ for(unsigned k=0;k<sizeof(items)/sizeof(items[0]);k++){
+  pb[slot]=items[k];assert(armor_slot(pb[slot])==slot);
+  run(slot,slot,1);run(slot,1-slot,0);
+ }}
+ {U32 items[]={0xAA9DECEFu,0xB0BA1D17u,0x4336720Cu,0x087FAA9Fu,0xCBA8F54Au,0x24FA27F3u,0x05A365A9u}; int slot=1;
+ for(unsigned k=0;k<sizeof(items)/sizeof(items[0]);k++){
+  pb[slot]=items[k];assert(armor_slot(pb[slot])==slot);
+  run(slot,slot,1);run(slot,1-slot,0);
+ }}
+
+ // VISE: verify actor selection and remembered jacket through armor swaps.
+ U32 variants[2][8]={{0x63EEBFA8,0x2A434C52,0xA51741F8,0xCF6B169F,0x3CB0712C,0x92501C6A,0x03FC7FC1,0xE11D3A03},
+ {0xAA9DECEF,0x4F08B5C2,0x5C535057,0x39FC8BAA,0xAA9DECEF}};
+ for(int i=1;i>=0;i--){
+  current=s[i].ped;
+  for(int k=0;k<(i?5:8);k++){
+   pb[i]=variants[i][k];assert(armor_slot(pb[i])==i);
+   run(i,i,1);run(i,1-i,0);
+   s[i].main.part[64]=(struct Piece){pb[i],0xf8bb65be};
+   publish_pair(0,s+i,s+1-i,2-i);assert(wardrobe[i].j==coat[i]);
+  }
+ }
+ assert(armor_slot(0xC07229A3)<0&&armor_slot(0x6EF3077F)<0);
+ current=s[0].ped;
+ pb[0]=0xdeadbeef;run(0,0,0);pb[0]=0x63EEBFA8;pb[1]=0xAA9DECEF;
  ped[0][39]++;run(0,0,0);run(1,1,0);
  return 0;
 }

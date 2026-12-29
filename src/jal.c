@@ -1,4 +1,4 @@
-/* ArmorOverJacket 1.1.1 stable; based on AJR 1.1.2 (MIT, kAly-59). */
+/* ArmorOverJacket 1.2.0; based on AJR 1.1.2 (MIT, kAly-59). */
 /* Full instrumentation is restricted to the regression build. */
 #ifndef JAL_TRACE
 #define JAL_TRACE 0
@@ -516,7 +516,54 @@ static int recipe_index(U32 j,U32 b,U32 root,U32 variant){
 }
 static U64 dynamic_key[2];
 static U32 dynamic_hits;
-static int profile_armor(U32 j,U32 b){return j&&(b==0x63EEBFA8u||b==0xAA9DECEFu);}
+/* Known torso armor only. Unknown items pass through unchanged. */
+static int armor_slot(U32 id){
+ switch(id){
+ case 0xCF6B169Fu:
+ case 0x3CB0712Cu:
+ case 0xEBE5BBEEu:
+ case 0xE11D3A03u:
+ /* VISE 1.2.0 Body Armor variants */
+ case 0x2A434C52u:
+ case 0xA51741F8u:
+ case 0x92501C6Au:
+ case 0x03FC7FC1u:
+ case 0x63EEBFA8u:
+ case 0x8B1E35E0u:
+ case 0xAB4AAD24u:
+ case 0x376EB31Cu:
+ case 0x5599FB5Bu:
+ case 0x22887958u:
+ case 0xA49208A6u:
+ case 0x95C86B13u:
+ case 0x0A366B46u:
+ case 0xB6190F0Cu:
+ case 0xF15DF5EAu:
+ case 0x20BD8EB6u:
+ case 0x3754F40Bu:
+ case 0xC361C738u:
+ case 0x5EEAFD66u:
+ case 0xE6DBB01Bu:
+ case 0xE4E69D15u:
+ case 0x49ABD2E8u:
+ case 0x63E05668u:
+  return 0;
+ /* VISE 1.2.0 Body Armor variants */
+ case 0x4F08B5C2u:
+ case 0x5C535057u:
+ case 0x39FC8BAAu:
+ case 0xAA9DECEFu:
+ case 0xB0BA1D17u:
+ case 0x4336720Cu:
+ case 0x087FAA9Fu:
+ case 0xCBA8F54Au:
+ case 0x24FA27F3u:
+ case 0x05A365A9u:
+  return 1;
+ default:return -1;
+ }
+}
+static int profile_armor(U32 j,U32 b){return j&&armor_slot(b)>=0;}
 static U64 recipe_key(U32 root,U32 variant){return ((U64)root<<32)|variant;}
 /* Compare unordered item/category pairs, counting duplicates once per row.
    Permit a single extra accessory while the player switches outfits. */
@@ -635,7 +682,7 @@ static void MS dedup_hook(U64 p){
  int capture=e&&read_ok&&(pre.j||pre.b||pre.ti==0x467C46A1u);
  if(capture)copy(&e->pre,&pre,sizeof pre);
  /* Arm only within the observed exact descriptor build, on this thread. */
- struct Wardrobe*w=dual&&read_ok?&wardrobe[pre.bi==0xAA9DECEFu]:0;
+ struct Wardrobe*w=dual&&read_ok?&wardrobe[armor_slot(pre.bi)==1]:0;
  U32 coat=w?w->j:active_jacket;
  int ri=!dual&&read_ok?recipe_index(active_jacket,pre.bi,u32(pre.key),u32(pre.key+4)):-1;
  int scoped=ri>=0&&__atomic_load_n(&source_armed,__ATOMIC_ACQUIRE)&&__atomic_load_n(&layer_enabled,__ATOMIC_ACQUIRE)&&
@@ -644,7 +691,7 @@ static void MS dedup_hook(U64 p){
  if(!scoped&&read_ok&&(dual||__atomic_load_n(&source_armed,__ATOMIC_ACQUIRE))&&__atomic_load_n(&layer_enabled,__ATOMIC_ACQUIRE)&&
     pre.j==1&&pre.b==1&&pre.ji==coat&&profile_armor(coat,pre.bi)&&
     u32(pre.key)&&u32(pre.key+4)&&u32(pre.key+8)==0xFF0F0403u&&
-    __atomic_load_n(w?&w->key:&dynamic_key[pre.bi==0xAA9DECEFu],__ATOMIC_ACQUIRE)==recipe_key(u32(pre.key),u32(pre.key+4))&&descriptor_matches(pre.count,w?&w->base:&owner,w?w->shirt:active_shirt))scoped=1;
+    __atomic_load_n(w?&w->key:&dynamic_key[armor_slot(pre.bi)==1],__ATOMIC_ACQUIRE)==recipe_key(u32(pre.key),u32(pre.key+4))&&descriptor_matches(pre.count,w?&w->base:&owner,w?w->shirt:active_shirt))scoped=1;
  U64 ped=0,model=0;
  if(scoped&&dual&&!live_pair())scoped=0;
  if(scoped&&!dual&&(!readmem(game_base+PLAYER_GLOBAL,&ped,8)||ped!=source_owner||!read_at(ped,0x20,&model,8)||!source_identity(ped,model)))scoped=0;
@@ -828,7 +875,7 @@ static struct SourceCandidate source_candidates[32];
 typedef U8 (MS *SourceFn)(U64,U32,U32,U32,U32,U8,U64);
 static SourceFn source_original;
 static U8 MS source_hook(U64 p,U32 gender,U32 item,U32 pack,U32 parent,U8 flags,U64 extra){
- if(item!=0x63EEBFA8u&&item!=0xAA9DECEFu)return source_original(p,gender,item,pack,parent,flags,extra);
+ if(armor_slot(item)<0)return source_original(p,gender,item,pack,parent,flags,extra);
  U32 ordinal=__atomic_fetch_add(&source_calls,1,__ATOMIC_RELAXED);
  if(__atomic_exchange_n(&source_busy,1,__ATOMIC_ACQUIRE)){__atomic_add_fetch(&source_rejects,1,__ATOMIC_RELAXED);return source_original(p,gender,item,pack,parent,flags,extra);}
  U32 err=GetLastError();U8 h[64],r[24];U64 ped=0,model=0;int eligible=0;
@@ -841,7 +888,7 @@ static U8 MS source_hook(U64 p,U32 gender,U32 item,U32 pack,U32 parent,U8 flags,
  /* Strict experimental allowlist. The source builder is shared; do not
     claim that the key alone proves player ownership. One insertion per eligible recipe prefix. */
  int dual=__atomic_load_n(&paired,__ATOMIC_ACQUIRE);
- struct Wardrobe*w=dual?&wardrobe[item==0xAA9DECEFu]:0;
+ struct Wardrobe*w=dual?&wardrobe[armor_slot(item)==1]:0;
  const struct Snapshot*base=w?&w->base:&owner;
  U32 coat=w?w->j:active_jacket;
  int ri=!dual&&header?recipe_index(coat,item,parent,u32(h+0x30)):-1;
@@ -867,7 +914,7 @@ static U8 MS source_hook(U64 p,U32 gender,U32 item,U32 pack,U32 parent,U8 flags,
  }
  if((ri>=0&&recipes[ri].native_only)||(ri<0&&existing)){
   SetLastError(err);U8 a=source_original(p,gender,item,pack,parent,flags,extra);
-  if(a){if(ri<0)__atomic_store_n(w?&w->key:&dynamic_key[item==0xAA9DECEFu],recipe_key(parent,u32(h+0x30)),__ATOMIC_RELEASE);else __atomic_fetch_or(&source_recipe_mask,1u<<ri,__ATOMIC_RELEASE);__atomic_add_fetch(&source_native_pairs,1,__ATOMIC_RELAXED);}
+  if(a){if(ri<0)__atomic_store_n(w?&w->key:&dynamic_key[armor_slot(item)==1],recipe_key(parent,u32(h+0x30)),__ATOMIC_RELEASE);else __atomic_fetch_or(&source_recipe_mask,1u<<ri,__ATOMIC_RELEASE);__atomic_add_fetch(&source_native_pairs,1,__ATOMIC_RELAXED);}
   __atomic_store_n(&source_busy,0,__ATOMIC_RELEASE);return a;
  }
  __atomic_add_fetch(&source_attempts,1,__ATOMIC_RELAXED);
@@ -880,7 +927,7 @@ static U8 MS source_hook(U64 p,U32 gender,U32 item,U32 pack,U32 parent,U8 flags,
  U8 j=source_original(p,gender,coat,selected,parent,flags,extra);
  SetLastError(err);U8 a=source_original(p,gender,item,pack,parent,flags,extra);
  __atomic_store_n(&source_added,j!=0,__ATOMIC_RELEASE);__atomic_store_n(&source_original_ok,a!=0,__ATOMIC_RELEASE);
- if(j&&a&&ri<0){if(w)__atomic_add_fetch(&w->hits,1,__ATOMIC_RELAXED);__atomic_store_n(w?&w->key:&dynamic_key[item==0xAA9DECEFu],recipe_key(parent,u32(h+0x30)),__ATOMIC_RELEASE);__atomic_add_fetch(&dynamic_hits,1,__ATOMIC_RELAXED);}
+ if(j&&a&&ri<0){if(w)__atomic_add_fetch(&w->hits,1,__ATOMIC_RELAXED);__atomic_store_n(w?&w->key:&dynamic_key[armor_slot(item)==1],recipe_key(parent,u32(h+0x30)),__ATOMIC_RELEASE);__atomic_add_fetch(&dynamic_hits,1,__ATOMIC_RELAXED);}
  else if(j&&a){__atomic_add_fetch(&source_successes,1,__ATOMIC_RELEASE);__atomic_fetch_or(&source_recipe_mask,1u<<ri,__ATOMIC_RELEASE);}
  __atomic_store_n(&source_busy,0,__ATOMIC_RELEASE);
  return (U8)((j!=0)+(a!=0));
@@ -1379,7 +1426,7 @@ static void remember(struct Wardrobe*w,const struct Snapshot*t,U32 pb){
   w->j=j;w->pack=jacket_pack(t,j);
   for(U32 i=0;i<t->main.n;i++)if(t->main.part[i].cat==0xB7174333u)w->shirt=t->main.part[i].item;
  }
- for(U32 i=0;i<t->main.n;i++)if(armor(t->main.part[i].cat)&&t->main.part[i].item!=pb)w->j=0;
+ for(U32 i=0;i<t->main.n;i++)if(armor(t->main.part[i].cat)&&armor_slot(t->main.part[i].item)!=armor_slot(pb))w->j=0;
 }
 static void publish_pair(H f,const struct Snapshot*a,const struct Snapshot*b,U32 role){
  if(!source_installed||!layer_installed||!dedup_installed)return;
@@ -1432,8 +1479,8 @@ static U32 MS worker(H self){
  if(start+sizeof(logname)/2>2048)return 0;
  for(U32 i=0;i<sizeof(logname)/2;i++)path[start+i]=logname[i];
  H f=CreateFileW(path,0x40000000,1,0,2,0x80,0);if(f==(H)-1)return 0;
- if(!JAL_TRACE)logtext(f,"ArmorOverJacket 1.1.1 stable (x64)\r\nSolo + dual outfit matching. Wear jackets without armor for 5 seconds.\r\n");
- else logtext(f,"ArmorOverJacket 1.1.1 stable (x64)\r\nOffline-verified outfit descriptor tracing. Experimental source insertion plus exact jacket duplicate-disable bypass.\r\nVODKA 0.9.2 / VODKA Continued / Darner / LMB: inherited image profile.\r\n");
+ if(!JAL_TRACE)logtext(f,"ArmorOverJacket 1.2.0 (x64)\r\nSolo + dual outfit matching. Wear jackets without armor for 5 seconds.\r\n");
+ else logtext(f,"ArmorOverJacket 1.2.0 (x64)\r\nOffline-verified outfit descriptor tracing. Experimental source insertion plus exact jacket duplicate-disable bypass.\r\nVODKA 0.9.2 / VODKA Continued / Darner / LMB: inherited image profile.\r\n");
  U64 game=0;for(U32 i=0;i<30;i++){if(GetModuleHandleW(conflict_name)){logtext(f,"CONFLICT: AJR loaded, disabled\r\n");goto end;}game=find_image();if(game)break;Sleep(2000);}
  if(!game){logtext(f,"Game image not found.\r\n");goto end;}
  if(!check(f,game,0x05172940,player_sig,sizeof player_sig,"Player worker")||!check(f,game,0x00FE83B0,meta,sizeof meta,"MetaPed resolver"))goto end;
@@ -1491,7 +1538,7 @@ static U32 MS worker(H self){
   }else {__atomic_store_n(&paired,0,__ATOMIC_RELEASE);if(++invalid==4){
    if(have)logtext(f,"PLAYER_OUTFIT_UNSTABLE: waiting for next stable sample\r\n");source_disarm(f,"UNSTABLE_PLAYER");have=0;settled=0;baseline_seq=0;
   }}
-  source_status(f);layer_report(f);if(JAL_TRACE){dedup_flush(f);scan_step(f,game);}
+  if(JAL_TRACE){source_status(f);layer_report(f);}if(JAL_TRACE){dedup_flush(f);scan_step(f,game);}
   if(JAL_TRACE&&fast_on){for(U32 q=0;q<10;q++){for(U32 z=0;z<5;z++){Sleep(10);marker_sample(f,game,slot);}fast_sample(f,game,slot);}}
   else Sleep(500);
   tick++;
