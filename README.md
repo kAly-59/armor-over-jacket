@@ -34,7 +34,8 @@ Supports all 12 standard Body Armor variants in VISE 1.2.0 (8 for Jason and 4 fo
 - Independent jacket tracking for Jason and Lucia, including your companion when both protagonists are together.
 - Supports character switching and repeated armor equip and remove cycles.
 - Single DLL installation.
-- Vise compatibility
+- VISE v1.2.0 body armor support.
+- Compatible with tested jackets from Leonida Outfitters v2.3.3.
 
 ## Compatibility
 
@@ -47,6 +48,13 @@ Supports all 12 standard Body Armor variants in VISE 1.2.0 (8 for Jason and 4 fo
 | LARP More Better v0.9.1 | Expected to work based on earlier AOJ tests. Not retested with v1.2.0. |
 | Darner v2026.12.27.1 | Expected to work based on earlier AOJ tests. Not retested with v1.2.0. |
 | Other game builds or loaders | Not yet verified |
+
+### Mod compatibility
+
+| Mod | AOJ v1.2.0 status |
+| --- | --- |
+| VISE v1.2.0 | Tested in-game |
+| [Leonida Outfitters v2.3.3](https://github.com/SirReborn/leonida-outfitters) | Tested in-game with multiple jackets on Jason |
 
 ### Tested hardware
 
