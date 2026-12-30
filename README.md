@@ -1,5 +1,3 @@
-# Armor Over Jacket (AOJ)
-
 ![Armor Over Jacket — Jason wearing body armor over the same jacket, closed and open](media/aoj-banner.webp)
 
 <p align="center">
