@@ -59,8 +59,8 @@ Using a different loader or game build? Please let me know by [opening an issue]
 2. Download [`ArmorOverJacket.dll`](https://github.com/kAly-59/armor-over-jacket/releases/latest/download/ArmorOverJacket.dll) from the [latest release](https://github.com/kAly-59/armor-over-jacket/releases/latest).
 3. Remove any older AOJ DLL (including `JacketOverArmor.dll` and `JacketArmorLayer.dll`) or `AutoJacketRestore.dll` from the loader's `mods` directory, then place the new DLL there. Install only one jacket mod.
 4. Start the game normally.
-5. A log named `ArmorOverJacket.log` is written by the mod. If reporting an issue, include the loader version, affected character, steps to reproduce, and the relevant log. Review the log before sharing it.
-
+5. A log named `ArmorOverJacket.log` is written by the mod. If reporting an issue, include the loader version, affected character, steps to reproduce, and the relevant log.
+   
 ## Uninstallation
 To uninstall, close the game and delete the DLL from `mods`. A full restart is required when replacing or removing the mod.
 
